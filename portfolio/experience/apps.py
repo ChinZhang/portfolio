@@ -2,4 +2,5 @@ from django.apps import AppConfig
 
 
 class ExperiencesConfig(AppConfig):
-    name = 'experiences'
+    name = 'experience'
+    default_auto_field = 'django.db.models.BigAutoField'

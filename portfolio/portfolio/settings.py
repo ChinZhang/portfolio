@@ -41,7 +41,7 @@ GOOGLE_RECAPTCHA_SECRET_KEY = str(os.getenv('GOOGLE_SECRET_KEY'))
 
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.getenv('DEBUG', 'False').lower() in ('true', '1', 'yes')
 
 ALLOWED_HOSTS = [
     '127.0.0.1',
@@ -49,6 +49,13 @@ ALLOWED_HOSTS = [
     'portfolio-331402.ue.r.appspot.com',
     'chinzhang.com',
     'www.chinzhang.com',
+    '.fly.dev',
+]
+
+CSRF_TRUSTED_ORIGINS = [
+    'https://chinzhang-portfolio.fly.dev',
+    'https://chinzhang.com',
+    'https://www.chinzhang.com',
 ]
 
 
@@ -71,6 +78,7 @@ CRISPY_TEMPLATE_PACK = 'bootstrap4'
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -108,7 +116,7 @@ WSGI_APPLICATION = 'portfolio.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'NAME': os.getenv('DATABASE_PATH', BASE_DIR / 'db.sqlite3'),
     }
 }
 
@@ -156,6 +164,8 @@ STATICFILES_DIRS = [
     os.path.join(BASE_DIR, 'static/resources/project_images/'),
 ]
 
+STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
+
 # Setting up email API
 EMAIL_HOST = 'smtp.sendgrid.net'
 EMAIL_HOST_USER = 'apikey'
@@ -167,3 +177,5 @@ DEFAULT_FROM_EMAIL = str(os.getenv('DEFAULT_FROM_EMAIL'))
 
 SENDGRID_SANDBOX_MODE_IN_DEBUG = False
 SENDGRID_ECHO_TO_STDOUT = False
+
+DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
